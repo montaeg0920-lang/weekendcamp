@@ -114,6 +114,14 @@
     return state.students.filter((s) => s.name.includes(token));
   }
 
+  // Enter = 저장, Shift+Enter = 줄바꿈 (한글 입력 중 Enter는 무시)
+  $("#done-input").addEventListener("keydown", (ev) => {
+    if (ev.key === "Enter" && !ev.shiftKey && !ev.isComposing) {
+      ev.preventDefault();
+      $("#done-form").requestSubmit();
+    }
+  });
+
   $("#done-form").addEventListener("submit", (ev) => {
     ev.preventDefault();
     const input = $("#done-input");
@@ -365,6 +373,7 @@
     document.querySelectorAll(".panel").forEach((p) => (p.hidden = p.id !== "tab-" + name));
     document.querySelectorAll(".tab").forEach((t) => t.setAttribute("aria-selected", t.dataset.tab === name));
     if (location.hash !== "#" + name) history.replaceState(null, "", "#" + name);
+    if (name === "progress") $("#done-input").focus();
   }
   document.querySelectorAll(".tab").forEach((t) => t.addEventListener("click", () => showTab(t.dataset.tab)));
 

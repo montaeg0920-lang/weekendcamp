@@ -99,6 +99,7 @@ input, select {
 .done-label { font: 700 18px var(--font-display); }
 .done-row { display: flex; gap: 8px; }
 .done-row input { flex: 1; font-size: 18px; padding: 12px 14px; }
+.done-row textarea { flex: 1; font: inherit; font-size: 18px; padding: 12px 14px; resize: vertical; min-height: 3.2em; border: 1px solid var(--line); border-radius: 10px; background: var(--surface); color: var(--fg); }
 .done-result { display: flex; flex-direction: column; gap: 2px; font-size: 14px; }
 .done-result .ok { color: var(--ok); }
 .done-result .ok::before { content: "✓ "; }
@@ -209,9 +210,9 @@ tr.need td { background: color-mix(in srgb, var(--accent) 8%, transparent); }
     <section id="tab-progress" class="panel">
       <form id="done-form" class="done-box" autocomplete="off">
         <label for="done-input" class="done-label">책을 다 푼 학생 이름</label>
-        <p class="hint">이름을 적고 Enter를 누르면 다음 책으로 넘어가고, 그 책 재고가 1권 줄어요. 여러 명은 띄어쓰기나 쉼표로 한 번에 적을 수 있어요.</p>
+        <p class="hint">이름을 적고 Enter를 누르면 다음 책으로 넘어가고, 그 책 재고가 1권 줄어요. 여러 명은 띄어쓰기·쉼표·줄바꿈으로 한 번에 적거나, 명단을 그대로 붙여넣어도 돼요.</p>
         <div class="done-row">
-          <input id="done-input" list="name-list" placeholder="예: 김로이 정소리" inputmode="text">
+          <textarea id="done-input" rows="3" autofocus placeholder="이름을 붙여넣거나 적어 주세요&#10;예: 김로이 정소리"></textarea>
           <button type="submit" class="btn primary">다음 책으로</button>
         </div>
         <datalist id="name-list"></datalist>
